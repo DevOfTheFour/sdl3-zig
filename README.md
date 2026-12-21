@@ -3,7 +3,7 @@
 Zig 0.17 bindings for [SDL 3](https://github.com/libsdl-org/SDL). This is a maintained fork of [zmscode/sdl3-zig](https://github.com/zmscode/sdl3-zig). The package:
 
 - builds SDL 3.4.22 from pinned source, so there is nothing to install and it cross-compiles;
-- provides an idiomatic, idiomatic Zig API with explicit resource management and the complete raw C ABI;
+- provides an idiomatic Zig API with explicit resource management and the raw SDL API;
 - covers video, the 2D renderer, events, keyboard, mouse, gamepads, audio, the GPU API,
   surfaces, properties, hints, logging, timers, and filesystem paths;
 - optionally exposes SDL's Vulkan surface helpers, which compose with
@@ -16,6 +16,7 @@ version-specific integration guidance.
 
 | Component | Version |
 | --- | --- |
+| sdl3-zig | 0.2.0 |
 | Zig | 0.17.1 |
 | SDL | 3.4.22 |
 
@@ -35,6 +36,14 @@ installation of SDL is not required, although platform-specific
 development dependencies may be needed.
 
 ## Use as a dependency
+
+Install the latest stable release:
+
+```sh
+zig fetch --save=sdl3 git+https://github.com/DevOfTheFour/sdl3-zig.git#v0.2.0
+```
+
+To use the development version instead:
 
 ```sh
 zig fetch --save=sdl3 git+https://github.com/DevOfTheFour/sdl3-zig.git

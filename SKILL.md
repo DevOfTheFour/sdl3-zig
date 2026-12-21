@@ -11,7 +11,7 @@ cover an SDL call.
 ## Add the dependency
 
 ```sh
-zig fetch --save=sdl3 git+https://github.com/DevOfTheFour/sdl3-zig.git
+zig fetch --save=sdl3 git+https://github.com/DevOfTheFour/sdl3-zig.git#v0.2.0
 ```
 
 ```zig
@@ -24,7 +24,10 @@ const dependency = b.dependency("sdl3", .{
 exe.root_module.addImport("sdl3", dependency.module("sdl3"));
 ```
 
-SDL 3.4.22 is compiled from pinned source as part of the build. There is no system SDL to install.
+sdl3-zig 0.2.0 targets Zig 0.17.1 and SDL 3.4.22.
+
+SDL is compiled from pinned source as part of the build.
+A separate system installation of SDL is not required.
 
 ## The shape of a program
 

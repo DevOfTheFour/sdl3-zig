@@ -9,29 +9,37 @@ The Zig package version is independent of the bundled SDL version.
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
+
 - Cross-platform CI for Windows and Linux.
-- Separate macOS compatibility workflow.
+- Independent macOS compatibility workflow.
 - Path-based CI execution filters.
-- Added external Zig package integration tests covering static and shared SDL linkage, Vulkan build options, version consistency, and software rendering.
+- External Zig package integration tests covering static and
+  shared SDL linkage, Vulkan build options, version consistency,
+  and software rendering.
 
 ### Changed
-- Updated bundled SDL from 3.4.14 to 3.4.20.
-- Updated bundled SDL from 3.4.20 to 3.4.22.
+
+- Updated bundled SDL from 3.4.14 to 3.4.22.
 - Updated minimum supported Zig version to 0.17.1.
-- Updated README and SKILL.md for the maintained fork.
 - Separated example builds from the default build step.
-- Expanded CI validation to run external consumer applications across Windows, Linux, and macOS.
-- Added Vulkan-enabled binding tests and shared library runtime validation.
+- Expanded cross-platform CI validation.
+- Added Vulkan-enabled binding tests and shared library
+  runtime validation to CI.
+- Updated README and SKILL.md for the maintained fork.
 - Documented resource ownership, platform compatibility,
   and external package integration testing.
 
 ### Fixed
+
 - Fixed Windows command-line argument parsing in examples
   for Zig 0.17.
 - Avoided fullscreen mode enumeration crashes with the SDL
   dummy video driver.
-- Fixed renderer and window destruction order in examples and documentation.
+- Fixed renderer and window destruction order in examples
+  and documentation.
 - Corrected SDL subsystem lifetime documentation.
 
 ## Release policy
