@@ -5,6 +5,7 @@
 //!     zig build run-shapes
 //!     zig build run-shapes -- --frames 120
 const std = @import("std");
+
 const sdl = @import("sdl3");
 
 const logical_width = 320;
@@ -71,8 +72,8 @@ pub fn main(init: std.process.Init) !void {
     const both = try sdl.createWindowAndRenderer("sdl3-zig shapes", 960, 540, .{
         .resizable = true,
     });
-    defer both.renderer.deinit();
     defer both.window.deinit();
+    defer both.renderer.deinit();
 
     const renderer = both.renderer;
     try renderer.setVSync(1);

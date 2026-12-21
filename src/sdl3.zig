@@ -16,8 +16,8 @@
 //! defer sdl.quit();
 //!
 //! const both = try sdl.createWindowAndRenderer("app", 960, 540, .{});
-//! defer both.renderer.deinit();
 //! defer both.window.deinit();
+//! defer both.renderer.deinit();
 //!
 //! main: while (true) {
 //!     while (sdl.events.poll()) |event| {
@@ -29,34 +29,6 @@
 //! }
 //! ```
 
-const std = @import("std");
-const build_options = @import("sdl3_build_options");
-
-/// Complete, mechanically translated SDL 3 API.
-pub const raw = @import("sdl3_raw");
-
-pub const errors = @import("errors.zig");
-pub const rect = @import("rect.zig");
-pub const pixels = @import("pixels.zig");
-pub const surface = @import("surface.zig");
-pub const properties = @import("properties.zig");
-pub const video = @import("video.zig");
-pub const render = @import("render.zig");
-pub const keyboard = @import("keyboard.zig");
-pub const mouse = @import("mouse.zig");
-pub const gamepad = @import("gamepad.zig");
-pub const events = @import("events.zig");
-pub const audio = @import("audio.zig");
-pub const timer = @import("timer.zig");
-pub const hints = @import("hints.zig");
-pub const log = @import("log.zig");
-pub const io = @import("io.zig");
-pub const filesystem = @import("filesystem.zig");
-
-/// SDL's Vulkan surface helpers, compiled in with `-Dvulkan`. Without that
-/// flag this namespace holds only `enabled = false`.
-pub const vulkan = @import("vulkan.zig").module;
-
 pub const features: Features = .{ .vulkan = build_options.vulkan };
 
 pub const Features = struct {
@@ -65,46 +37,6 @@ pub const Features = struct {
 
 // The types you reach for most, re-exported so a program can say
 // `sdl.Window` rather than `sdl.video.Window`.
-pub const Error = errors.Error;
-pub const lastErrorText = errors.lastErrorText;
-pub const clearError = errors.clearError;
-
-pub const Point = rect.Point;
-pub const FPoint = rect.FPoint;
-pub const Rect = rect.Rect;
-pub const FRect = rect.FRect;
-pub const Size = rect.Size;
-
-pub const Color = pixels.Color;
-pub const FColor = pixels.FColor;
-pub const PixelFormat = pixels.PixelFormat;
-pub const BlendMode = pixels.BlendMode;
-pub const ScaleMode = pixels.ScaleMode;
-pub const FlipMode = pixels.FlipMode;
-
-pub const Surface = surface.Surface;
-pub const Properties = properties.Properties;
-
-pub const Window = video.Window;
-pub const WindowFlags = video.WindowFlags;
-pub const Display = video.Display;
-pub const DisplayMode = video.DisplayMode;
-
-pub const Renderer = render.Renderer;
-pub const Texture = render.Texture;
-pub const Vertex = render.Vertex;
-pub const createWindowAndRenderer = render.createWindowAndRenderer;
-
-pub const Event = events.Event;
-pub const EventType = events.EventType;
-
-pub const Scancode = keyboard.Scancode;
-pub const Keycode = keyboard.Keycode;
-pub const KeyMod = keyboard.KeyMod;
-
-pub const Gamepad = gamepad.Gamepad;
-
-const check = errors.check;
 
 // ---------------------------------------------------------------------
 // Library lifetime
@@ -269,4 +201,62 @@ pub fn openUrl(url: [:0]const u8) Error!void {
 pub fn free(memory: ?*anyopaque) void {
     raw.SDL_free(memory);
 }
+
+const std = @import("std");
+
+const build_options = @import("sdl3_build_options");
+/// Complete, mechanically translated SDL 3 API.
+pub const raw = @import("sdl3_raw");
+
+pub const audio = @import("audio.zig");
+pub const errors = @import("errors.zig");
+pub const Error = errors.Error;
+pub const lastErrorText = errors.lastErrorText;
+pub const clearError = errors.clearError;
+const check = errors.check;
+pub const events = @import("events.zig");
+pub const Event = events.Event;
+pub const EventType = events.EventType;
+pub const filesystem = @import("filesystem.zig");
+pub const gamepad = @import("gamepad.zig");
+pub const Gamepad = gamepad.Gamepad;
 pub const gpu = @import("gpu.zig");
+pub const hints = @import("hints.zig");
+pub const io = @import("io.zig");
+pub const keyboard = @import("keyboard.zig");
+pub const Scancode = keyboard.Scancode;
+pub const Keycode = keyboard.Keycode;
+pub const KeyMod = keyboard.KeyMod;
+pub const log = @import("log.zig");
+pub const mouse = @import("mouse.zig");
+pub const pixels = @import("pixels.zig");
+pub const Color = pixels.Color;
+pub const FColor = pixels.FColor;
+pub const PixelFormat = pixels.PixelFormat;
+pub const BlendMode = pixels.BlendMode;
+pub const ScaleMode = pixels.ScaleMode;
+pub const FlipMode = pixels.FlipMode;
+pub const properties = @import("properties.zig");
+pub const Properties = properties.Properties;
+pub const rect = @import("rect.zig");
+pub const Point = rect.Point;
+pub const FPoint = rect.FPoint;
+pub const Rect = rect.Rect;
+pub const FRect = rect.FRect;
+pub const Size = rect.Size;
+pub const render = @import("render.zig");
+pub const Renderer = render.Renderer;
+pub const Texture = render.Texture;
+pub const Vertex = render.Vertex;
+pub const createWindowAndRenderer = render.createWindowAndRenderer;
+pub const surface = @import("surface.zig");
+pub const Surface = surface.Surface;
+pub const timer = @import("timer.zig");
+pub const video = @import("video.zig");
+pub const Window = video.Window;
+pub const WindowFlags = video.WindowFlags;
+pub const Display = video.Display;
+pub const DisplayMode = video.DisplayMode;
+/// SDL's Vulkan surface helpers, compiled in with `-Dvulkan`. Without that
+/// flag this namespace holds only `enabled = false`.
+pub const vulkan = @import("vulkan.zig").module;

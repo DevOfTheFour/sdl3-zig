@@ -49,8 +49,8 @@ try sdl.init(.{ .video = true });
 defer sdl.quit();
 
 const both = try sdl.createWindowAndRenderer("app", 960, 540, .{ .resizable = true });
-defer both.renderer.deinit();
 defer both.window.deinit();
+defer both.renderer.deinit();
 
 try both.renderer.setVSync(1);
 

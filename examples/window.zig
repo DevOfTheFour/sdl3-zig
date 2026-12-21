@@ -3,6 +3,7 @@
 //!     zig build run-window
 //!     zig build run-window -- --frames 60
 const std = @import("std");
+
 const sdl = @import("sdl3");
 
 fn frameLimit(init: std.process.Init) !?u64 {
@@ -43,8 +44,8 @@ pub fn main(init: std.process.Init) !void {
         .resizable = true,
         .high_pixel_density = true,
     });
-    defer both.renderer.deinit();
     defer both.window.deinit();
+    defer both.renderer.deinit();
 
     const window = both.window;
     const renderer = both.renderer;
