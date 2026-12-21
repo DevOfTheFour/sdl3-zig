@@ -79,8 +79,6 @@ pub fn build(b: *std.Build) void {
     }) |name| {
         addExample(b, examples_step, sdl3, target, optimize, name);
     }
-
-    b.getInstallStep().dependOn(examples_step);
 }
 
 fn addExample(

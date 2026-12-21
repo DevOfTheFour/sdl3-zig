@@ -235,9 +235,9 @@ compiles and fails at `init`.
 ## Steps
 
 ```sh
-zig build            # build SDL and the examples
+zig build            # build and install SDL
 zig build test       # run the binding tests
-zig build examples   # build every example
+zig build examples   # build and install every example
 zig build bindings   # write the translated C bindings to zig-out/bindings
 ```
 

@@ -19,6 +19,7 @@ The Zig package version is independent of the bundled SDL version.
 - Updated bundled SDL from 3.4.20 to 3.4.22.
 - Updated minimum supported Zig version to 0.17.1.
 - Updated README and SKILL.md for the maintained fork.
+- Separated example builds from the default build step.
 
 ### Fixed
 - Fixed Windows command-line argument parsing in examples
