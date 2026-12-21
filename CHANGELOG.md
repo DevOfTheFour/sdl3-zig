@@ -13,6 +13,7 @@ The Zig package version is independent of the bundled SDL version.
 - Cross-platform CI for Windows and Linux.
 - Separate macOS compatibility workflow.
 - Path-based CI execution filters.
+- Added external Zig package integration tests covering static and shared SDL linkage, Vulkan build options, version consistency, and software rendering.
 
 ### Changed
 - Updated bundled SDL from 3.4.14 to 3.4.20.
@@ -20,6 +21,8 @@ The Zig package version is independent of the bundled SDL version.
 - Updated minimum supported Zig version to 0.17.1.
 - Updated README and SKILL.md for the maintained fork.
 - Separated example builds from the default build step.
+- Expanded CI validation to run external consumer applications across Windows, Linux, and macOS.
+- Added Vulkan-enabled binding tests and shared library runtime validation.
 
 ### Fixed
 - Fixed Windows command-line argument parsing in examples

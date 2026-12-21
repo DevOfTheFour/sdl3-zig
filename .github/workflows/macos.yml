@@ -16,7 +16,7 @@ jobs:
   macos:
     name: macOS 15 / Zig 0.17.1
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -43,5 +43,25 @@ jobs:
           zig build examples -Doptimize=ReleaseSafe
           zig build test -Doptimize=ReleaseSafe
 
-      - name: Shared SDL library
-        run: zig build -Dshared=true -Doptimize=ReleaseSafe
+      - name: Debug external consumer
+        working-directory: tests/consumer
+        run: zig build run -Doptimize=Debug
+
+      - name: ReleaseSafe external consumer
+        working-directory: tests/consumer
+        run: zig build run -Doptimize=ReleaseSafe
+
+      - name: Vulkan external consumer
+        working-directory: tests/consumer
+        run: zig build run -Dvulkan=true -Doptimize=ReleaseSafe
+
+      - name: Shared external consumer
+        working-directory: tests/consumer
+        run: zig build run -Dshared=true -Doptimize=ReleaseSafe
+
+      - name: Shared Vulkan external consumer
+        working-directory: tests/consumer
+        run: zig build run -Dvulkan=true -Dshared=true -Doptimize=ReleaseSafe
+
+      - name: Vulkan binding tests
+        run: zig build test -Dvulkan=true -Doptimize=ReleaseSafe
