@@ -60,8 +60,14 @@ pub const InitFlags = packed struct(u32) {
     _reserved3: u15 = 0,
 };
 
-/// Starts the named subsystems. Safe to call more than once: SDL reference-
-/// counts each subsystem, so a second `init` needs a second `quit`.
+/// Initializes the requested SDL subsystems.
+///
+/// Subsystem initialization is reference-counted.
+/// Balance repeated initialization with `quitSubSystem`
+/// when shutting down individual subsystems.
+///
+/// Call `quit` once at application shutdown to release
+/// all remaining SDL subsystems.
 pub fn init(flags: InitFlags) Error!void {
     try check(raw.SDL_Init(@bitCast(flags)));
 }

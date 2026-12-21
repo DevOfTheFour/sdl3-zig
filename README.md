@@ -3,7 +3,7 @@
 Zig 0.17 bindings for [SDL 3](https://github.com/libsdl-org/SDL). This is a maintained fork of [zmscode/sdl3-zig](https://github.com/zmscode/sdl3-zig). The package:
 
 - builds SDL 3.4.22 from pinned source, so there is nothing to install and it cross-compiles;
-- provides an idiomatic, resource-safe Zig API and the complete raw C ABI;
+- provides an idiomatic, idiomatic Zig API with explicit resource management and the complete raw C ABI;
 - covers video, the 2D renderer, events, keyboard, mouse, gamepads, audio, the GPU API,
   surfaces, properties, hints, logging, timers, and filesystem paths;
 - optionally exposes SDL's Vulkan surface helpers, which compose with
@@ -11,6 +11,28 @@ Zig 0.17 bindings for [SDL 3](https://github.com/libsdl-org/SDL). This is a main
 
 AI coding agents can use the repository's installable [`sdl3-zig` skill](SKILL.md) for concise,
 version-specific integration guidance.
+
+## Compatibility
+
+| Component | Version |
+| --- | --- |
+| Zig | 0.17.1 |
+| SDL | 3.4.22 |
+
+### Platforms
+
+| Platform | Validation |
+| --- | --- |
+| Windows | Required CI |
+| Linux | Required CI |
+| macOS | Separate compatibility workflow |
+
+Windows and Linux are the primary supported platforms.
+macOS compatibility is validated independently.
+
+SDL is built from pinned source. A separate system
+installation of SDL is not required, although platform-specific
+development dependencies may be needed.
 
 ## Use as a dependency
 
@@ -68,10 +90,22 @@ main: while (true) {
 }
 ```
 
-`Window`, `Renderer` and `Texture` are one-pointer handles, copied freely and passed by value.
-Nothing needs an allocator, because SDL owns its own memory — the allocator-taking calls in this
-package are the ones that hand a Zig allocator's memory _to_ SDL, and there are none in the core
-loop.
+### Resource ownership
+
+`Window`, `Renderer`, and `Texture` are lightweight handles
+passed by value.
+
+Copying a handle does not create a new SDL resource or transfer
+ownership. All copies refer to the same underlying object.
+
+- Destroy each owned resource exactly once.
+- Do not use a handle after its resource has been destroyed.
+- Destroy textures before their renderer.
+- Destroy renderers before their associated windows.
+- Release owned resources before calling `sdl.quit()`.
+
+Most SDL resources are allocated internally by SDL and do not
+require a Zig allocator.
 
 ## What the wrapper changes
 
@@ -241,6 +275,25 @@ zig build examples   # build and install every example
 zig build bindings   # write the translated C bindings to zig-out/bindings
 ```
 
+### External package integration
+
+The consumer fixture verifies that sdl3-zig can be imported
+and used as a dependency by a separate Zig package.
+
+```sh
+cd tests/consumer
+
+zig build run
+zig build run -Doptimize=ReleaseSafe
+zig build run -Dvulkan=true
+zig build run -Dshared=true
+zig build run -Dvulkan=true -Dshared=true
+```
+
+The integration test validates SDL version consistency,
+dependency build options, resource initialization, and
+headless software rendering.
+
 ## Layout
 
 | Path                                                                                                      | What it is                                                                |
@@ -255,6 +308,7 @@ zig build bindings   # write the translated C bindings to zig-out/bindings
 | `vendor/sdl3_translate.h`                                                                                 | Umbrella header; the single place compile-time options are set            |
 | `examples/`                                                                                               | info, window, events, shapes, audio                                       |
 | `tests/smoke.zig`                                                                                         | Binding tests, including flag-bit and enum checks against the C constants |
+| `tests/consumer/` | External package integration tests |
 
 Tests that need a display skip rather than fail in a headless environment.
 

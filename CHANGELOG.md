@@ -23,12 +23,16 @@ The Zig package version is independent of the bundled SDL version.
 - Separated example builds from the default build step.
 - Expanded CI validation to run external consumer applications across Windows, Linux, and macOS.
 - Added Vulkan-enabled binding tests and shared library runtime validation.
+- Documented resource ownership, platform compatibility,
+  and external package integration testing.
 
 ### Fixed
 - Fixed Windows command-line argument parsing in examples
   for Zig 0.17.
 - Avoided fullscreen mode enumeration crashes with the SDL
   dummy video driver.
+- Fixed renderer and window destruction order in examples and documentation.
+- Corrected SDL subsystem lifetime documentation.
 
 ## Release policy
 

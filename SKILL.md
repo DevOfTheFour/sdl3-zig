@@ -57,6 +57,9 @@ main: while (true) {
 1. **Handles are values, not pointers to wrap.** `Window`, `Renderer`, `Texture`, `Gamepad` are
    one-pointer structs passed by value. `Surface` is the exception: it is SDL's own struct, so it
    is used as `*Surface`, and so are all the `gpu` handles.
+   Copying a handle does not duplicate its underlying resource.
+   Destroy each owned resource exactly once and release dependent
+   resources before their owners.
 2. **Screen coordinates are not pixels.** `window.size()` is in screen coordinates;
    `window.sizeInPixels()` is in pixels. On a Retina display they differ by 2x, and only if the
    window was created with `.high_pixel_density = true`. Anything you pass to a viewport, a
